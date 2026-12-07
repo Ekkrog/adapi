@@ -1,6 +1,6 @@
 # AdAPI
 
-API REST pour la gestion d'une recyclerie / boutique de dépôt-vente : donatrices, dépôts, objets, réparations et statistiques.
+API REST pour la gestion d’une ressourcerie (boutique de dépôt-vente) : donatrices, dépôts, objets, réparations et statistiques.
 
 ## Prérequis
 
@@ -17,18 +17,14 @@ npm install
 
 ## Variables d'environnement
 
-Crée un fichier `.env` à la racine du projet (à adapter selon la configuration réelle de `db.js`) :
+Deux fichiers `.env`, non versionnés, sont à créer à partir des modèles :
 
-```env
-PGHOST=localhost
-PGPORT=5432
-PGUSER=postgres
-PGPASSWORD=motdepasse
-PGDATABASE=adapi
-PORT=3000
+```bash
+cp db/.env.example db/.env   # identifiants de la base PostgreSQL (POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB)
+cp .env.example .env         # connexion de l'API à la base (DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, PORT)
 ```
 
-> À vérifier / adapter selon le contenu de `db.js` : si le projet utilise une seule variable `DATABASE_URL` plutôt que des variables `PG*` séparées, remplace ce bloc en conséquence.
+Les valeurs de `DB_USER`, `DB_PASSWORD` et `DB_NAME` doivent être les mêmes que celles de `db/.env`.
 
 ## Importer la base de données
 

@@ -5,10 +5,8 @@ services:
     image: postgres:17
     container_name: adapi
     restart: unless-stopped
-    environment:
-      POSTGRES_USER: adapi_user
-      POSTGRES_PASSWORD: adapi_pass
-      POSTGRES_DB: adapi
+    # Identifiants lus dans db/.env (non versionné) : voir .env.example
+    env_file: .env
     ports:
       - "5432:5432"
     volumes:
